@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Economia Atual - Sala 02</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="reveal">
+    <div class="logo-container">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj58j14uKIBiDHjU2pNJHU8pUuhCe9iJJUGw&s" 
+      alt="Logo Gerar" class="logo">
+    </div>
+    <h1>Desafio de Economia Atual</h1>
+
+  </header>
+
+  <main>
+    <section class="welcome reveal">
+      <h2>🏆 Seu Passaporte para a Inteligência Financeira!</h2>
+      <p>Prepare-se para o **Desafio de Economia Atual**! Vamos colocar seus conhecimentos à prova sobre os conceitos que **movem o mercado** e impactam o seu futuro.</p>
+      <p>Este quiz é uma iniciativa da **Sala 08** do programa Jovem Aprendiz da **Gerar**, para a semana especial do jove.</p>
+    </section>
+
+    <section class="partners-section reveal">
+
+      <div class="partner-card">
+        <img src="https://empreenderdinheiro.com.br/wp-content/uploads/2020/01/setores-da-economia.jpg" 
+        alt="Conceitos de Economia" class="partner-card-img">
+        <h3>Teoria e Prática</h3>
+        <p>A Economia está presente em todas as nossas decisões. Explore conceitos como PIB, Inflação e Taxa Selic.</p>
+      </div>
+
+      <div class="partner-card">
+        <img src="https://cdn.folhape.com.br/img/c/800/600/dn_arquivo/2022/03/taxa-26.jpg" 
+        alt="Análise de Mercado" class="partner-card-img">
+        <h3>Análise Atual</h3>
+        <p>Entenda como a taxa de juros, a balança comercial e o mercado de trabalho influenciam o seu dia a dia.</p>
+      </div>
+
+    </section>
+
+    <section class="quiz-section reveal">
+      <h2>🧠 Quiz de Economia</h2>
+      <p>Responda as perguntas e descubra seu nível de conhecimento em Economia!</p>
+      
+      <div id="quiz-card">
+        <div id="step-name" class="step-container">
+          <div class="icon-header">👋</div>
+          <label for="playerName">Como podemos te chamar?</label>
+          <div class="input-group">
+            <input type="text" id="playerName" placeholder="Digite seu nome..." autocomplete="off" maxlength="20">
+            <button id="confirm-name-btn" class="btn-icon" aria-label="Confirmar nome">
+              ➜
+            </button>
+          </div>
+          <p class="input-hint">Digite seu nome e clique na seta.</p>
+        </div>
+
+        <div id="step-start" class="step-container hide">
+          <div class="icon-header">🚀</div>
+          <h3>Olá, <span id="display-player-name" class="highlight-name"></span>!</h3>
+          <p>Tudo pronto. Boa sorte!</p>
+          <button id="start-btn" class="btn pulse-btn">INICIAR QUIZ</button>
+          <button id="change-name-btn" class="btn-link">Trocar nome</button>
+        </div>
+
+        <div id="question-container" class="hide">
+          <p id="question-text" class="floating-text"></p>
+          <div id="options-container"></div>
+          </div>
+        
+        <button id="next-btn" class="btn hide">Próxima Pergunta ➜</button>
+      </div>
+      
+      <div id="result-container" class="hide">
+        <h3>Resultado</h3>
+        <p id="score-text"></p>
+        <p id="prize-text"></p>
+        <button id="restart-btn" class="btn">Jogar Novamente</button>
+      </div>
+
+      <div id="ranking-container" class="hide">
+          <h3>🏆 Ranking dos Melhores</h3>
+          <ol id="ranking-list"></ol>
+      </div>
+    </section>
+  </main>
+  
+  <section id="post-credits" class="thank-you-section reveal">
+    <div class="thank-you-container">
+      <div class="thank-you-content">
+        <h2 id="result-title">🎯 Conhecimento é Poder!</h2>
+        <div class="thank-you-message">
+          <p id="result-message-1">Parabéns pela sua participação no **Desafio de Economia Atual**!</p>
+          <p id="result-message-2">Agradecemos imensamente à **Coca-Cola** e **Jasmine Alimentos** por apoiarem a disseminação do conhecimento.</p>
+          <p id="result-message-3">Continue investindo em seu futuro e entendendo o mundo ao seu redor! 💼💡</p>
+        </div>
+        <div class="signature">
+          <p><em>Com carinho, Equipe Sala 02 💙</em></p>
+        </div>
+      </div>
+      <div class="thank-you-image">
+        <img id="result-image" src="https://usagif.com/wp-content/uploads/gif/obr1gdo-32.gif" alt="Celebração">
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 Gerar - Todos os direitos reservados</p>
+    <p>Desafio de Economia Atual - Sala 08 </p>
+  </footer>
+  
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
