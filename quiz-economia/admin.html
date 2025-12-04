@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin (Projetor)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #f0f2f5; padding: 20px; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+        .admin-panel { max-width: 900px; margin: 0 auto; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; z-index: 10; }
+        .header-admin { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        
+        /* Lista Lateral (Ranking durante o jogo) */
+        .player-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+        .player-item { background: #f8f9fa; padding: 10px 15px; border-radius: 20px; font-size: 1rem; border: 1px solid #ddd; display: flex; align-items: center; gap: 10px;}
+        .player-score { font-weight: bold; color: #0066cc; background: #e6f0ff; padding: 2px 8px; border-radius: 10px;}
+        
+        /* Controles do Jogo */
+        .game-controls { background: #f8f9fa; padding: 30px; border-radius: 15px; margin-bottom: 20px; text-align: center; border: 2px solid #e9ecef; }
+        .timer-box { font-size: 4rem; font-weight: 800; color: #f40009; margin: 15px 0; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); }
+        .info-text { font-size: 1rem; color: #777; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+
+        .big-btn { width: 100%; padding: 20px; font-size: 1.5rem; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; font-weight: bold; box-shadow: 0 4px 0 #218838; }
+        .big-btn:hover { background: #218838; transform: translateY(2px); box-shadow: 0 2px 0 #1e7e34; }
+        .big-btn:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; color: #888; }
+        .hide { display: none !important; }
+
+        /* --- ESTILOS DO PÓDIO FINAL --- */
+        #podium-section {
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .podium-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 350px;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .podium-bar {
+            width: 120px;
+            border-radius: 10px 10px 0 0;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 20px;
+            position: relative;
+            transform: translateY(100%); /* Começa escondido para animar */
+            animation: slideUp 1s forwards;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .podium-bar .player-name { font-weight: bold; font-size: 1.2rem; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        .podium-bar .player-points { background: rgba(0,0,0,0.2); padding: 2px 10px; border-radius: 10px; font-size: 0.9rem; }
+        .podium-bar .rank-number { font-size: 3rem; font-weight: 900; opacity: 0.3; position: absolute; bottom: 10px; }
+        .crown { font-size: 3rem; position: absolute; top: -50px; animation: bounce 2s infinite; }
+
+        /* Cores e Alturas */
+        .place-1 { height: 300px; background: linear-gradient(to bottom, #FFD700, #FDB931); z-index: 3; animation-delay: 0.5s; order: 2; } /* Ouro */
+        .place-2 { height: 220px; background: linear-gradient(to bottom, #C0C0C0, #9aa0a8); z-index: 2; animation-delay: 0.3s; order: 1; } /* Prata */
+        .place-3 { height: 180px; background: linear-gradient(to bottom, #CD7F32, #a05a2c); z-index: 1; animation-delay: 0.1s; order: 3; } /* Bronze */
+
+        @keyframes slideUp { to { transform: translateY(0); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        /* Canvas de Confete */
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="admin-panel">
+        <div class="header-admin">
+            <div>
+                <h1>👮 Painel do Mestre</h1>
+                <p>Controle da Gincana</p>
+            </div>
+            <h2 id="player-count" style="color: #0066cc;">0 Jogadores</h2>
+        </div>
+
+        <div id="podium-section" class="hide">
+            <h1 style="color: #28a745; font-size: 3rem; margin-bottom: 10px;">🏆 FIM DE JOGO! 🏆</h1>
+            <p>Parabéns aos grandes economistas!</p>
+            
+            <div class="podium-container" id="podium-container">
+                <div class="podium-bar place-2">
+                    <div class="player-name" id="name-2">---</div>
+                    <div class="player-points" id="score-2">0 pts</div>
+                    <div class="rank-number">2</div>
+                </div>
+
+                <div class="podium-bar place-1">
+                    <div class="crown">👑</div>
+                    <div class="player-name" id="name-1">---</div>
+                    <div class="player-points" id="score-1">0 pts</div>
+                    <div class="rank-number">1</div>
+                </div>
+
+                <div class="podium-bar place-3">
+                    <div class="player-name" id="name-3">---</div>
+                    <div class="player-points" id="score-3">0 pts</div>
+                    <div class="rank-number">3</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <h3>Top 10 Completo:</h3>
+                <ul id="final-ranking-list" class="player-list" style="justify-content: center;"></ul>
+            </div>
+        </div>
+
+        <div id="main-game-area">
+            <div id="game-controls-area" class="game-controls hide">
+                <p class="info-text">Pergunta <span id="question-indicator">1</span></p>
+                <div id="admin-question-text" class="admin-question-text">Preparando...</div>
+                <div id="admin-options-container" class="admin-options-grid"></div>
+                <div id="timer-display" class="timer-box">30</div>
+                <div id="admin-explanation" class="admin-fun-fact hide"></div>
+                <button id="next-question-btn" class="big-btn">PRÓXIMA PERGUNTA ➜</button>
+            </div>
+
+            <button id="start-game-btn" class="big-btn">INICIAR PARTIDA 🚀</button>
+
+            <h3 id="live-ranking-title" style="margin-top: 2rem;">Ranking em Tempo Real</h3>
+            <ul id="live-ranking" class="player-list">
+                <li style="text-align:center; color:#888; width: 100%;">Aguardando jogadores...</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        const socket = io();
+        
+        // Elementos
+        const listElement = document.getElementById('live-ranking');
+        const countElement = document.getElementById('player-count');
+        const startBtn = document.getElementById('start-game-btn');
+        const controlsArea = document.getElementById('game-controls-area');
+        const nextBtn = document.getElementById('next-question-btn');
+        const timerDisplay = document.getElementById('timer-display');
+        const questionIndicator = document.getElementById('question-indicator');
+        const adminQuestionText = document.getElementById('admin-question-text');
+        const adminOptionsContainer = document.getElementById('admin-options-container');
+        const adminExplanation = document.getElementById('admin-explanation');
+        
+        // Elementos do Pódio e Fim de Jogo
+        const mainGameArea = document.getElementById('main-game-area');
+        const podiumSection = document.getElementById('podium-section');
+        const liveRankingTitle = document.getElementById('live-ranking-title');
+
+        // Variável Global para armazenar jogadores
+        let globalPlayersData = {};
+
+        // PERGUNTAS (Para exibir no projetor)
+        const questions = [
+            {
+                question: "A taxa de desemprego em um país mede:",
+                options: ["O número de trabalhadores informais.", "A quantidade de empresas fechadas.", "A proporção de pessoas que desejam trabalhar e não encontram emprego.", "O total de jovens empregados."],
+                answer: 2, 
+                funFact: "É um indicador crucial da saúde do mercado de trabalho e é medida pela PNAD Contínua no Brasil."
+            },
+            {
+                question: "O PIB (Produto Interno Bruto) representa:",
+                options: ["A soma das exportações de um país.", "A riqueza acumulada desde a fundação do país.", "A soma de todos os bens e serviços finais produzidos em determinado período.", "A quantidade de moeda em circulação."],
+                answer: 2,
+                funFact: "O PIB é o principal indicador para medir a atividade econômica de um país."
+            },
+            {
+                question: "A inflação é caracterizada por:",
+                options: ["Redução contínua do desemprego.", "Aumento generalizado e contínuo dos preços.", "Aumento do PIB real.", "Queda na taxa de juros."],
+                answer: 1,
+                funFact: "O IPCA é o indicador oficial da inflação no Brasil."
+            },
+            {
+                question: "Uma política fiscal expansionista ocorre quando o governo:",
+                options: ["Aumenta impostos e reduz gastos.", "Reduz impostos ou aumenta gastos públicos.", "Reduz exportações.", "Diminui a taxa de câmbio."],
+                answer: 1,
+                funFact: "O objetivo é estimular a demanda agregada e o crescimento econômico."
+            },
+            {
+                question: "O que é taxa SELIC?",
+                options: ["Taxa cobrada em empréstimos internacionais.", "Taxa de juros básica da economia brasileira.", "Taxa de desemprego dos estados.", "Índice de pobreza."],
+                answer: 1,
+                funFact: "A SELIC é o principal instrumento do Banco Central para controlar a inflação."
+            },
+            {
+                question: "A balança comercial registra:",
+                options: ["Apenas importações.", "Apenas exportações.", "Importações e exportações.", "Gastos públicos e privados."],
+                answer: 2,
+                funFact: "O resultado da balança comercial impacta as reservas internacionais."
+            },
+            {
+                question: "Um aumento na taxa de juros geralmente provoca:",
+                options: ["Maior consumo imediato.", "Menor incentivo à poupança.", "Redução do crédito e do consumo.", "Aumento da inflação."],
+                answer: 2,
+                funFact: "O aumento dos juros encarece o crédito e esfria a economia."
+            },
+            {
+                question: "O Índice de Gini mede:",
+                options: ["A produtividade das empresas.", "O crescimento econômico.", "A desigualdade de renda.", "O nível de investimento estrangeiro."],
+                answer: 2,
+                funFact: "O índice varia de 0 (igualdade) a 1 (desigualdade)."
+            },
+            {
+                question: "O que contribui para a desvalorização de uma moeda?",
+                options: ["Aumento das taxas de juros.", "Crescimento nas exportações.", "Forte entrada de capital externo.", "Inflação elevada e incerteza econômica."],
+                answer: 3,
+                funFact: "A desvalorização favorece exportações mas pressiona a inflação."
+            },
+            {
+                question: "O que caracteriza o 'déficit público'?",
+                options: ["Governo arrecada mais do que gasta.", "Governo investe em infraestrutura.", "Governo gasta mais do que arrecada.", "Dívida paga."],
+                answer: 2,
+                funFact: "Para cobrir o déficit, o governo emite dívida pública."
+            },
+            {
+                question: "Custo de oportunidade é:",
+                options: ["Benefícios garantidos.", "A melhor alternativa sacrificada ao fazer uma escolha.", "Custos fixos.", "Impostos."],
+                answer: 1,
+                funFact: "Toda escolha implica uma renúncia."
+            },
+            {
+                question: "Desemprego estrutural é causado por:",
+                options: ["Falta de vagas.", "Sazonalidade.", "Mudanças tecnológicas ou na estrutura produtiva.", "Impostos."],
+                answer: 2,
+                funFact: "Exige requalificação profissional."
+            },
+            {
+                question: "Output gap positivo significa:",
+                options: ["Economia abaixo do potencial.", "Inflação controlada.", "Economia produzindo acima da capacidade potencial.", "Desemprego zero."],
+                answer: 2,
+                funFact: "Sinal de superaquecimento e risco de inflação."
+            },
+            {
+                question: "Curva de Phillips relaciona inversamente:",
+                options: ["Juros e consumo.", "PIB e exportações.", "Inflação e desemprego.", "Dívida e crescimento."],
+                answer: 2,
+                funFact: "Sugere troca entre inflação e desemprego no curto prazo."
+            },
+            {
+                question: "Estagflação é:",
+                options: ["Crescimento com inflação.", "Queda da inflação.", "Estagnação econômica com inflação elevada.", "Exportações altas."],
+                answer: 2,
+                funFact: "Cenário difícil pois combater a inflação piora o desemprego."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let timerInterval;
+        let timeLeft = 30;
+
+        // --- ATUALIZAÇÃO DA LISTA DE JOGADORES ---
+        socket.on('admin_update_list', (players) => {
+            globalPlayersData = players; // SALVA PARA USAR NO PÓDIO FINAL
+            
+            listElement.innerHTML = '';
+            const playerArray = Object.values(players);
+            playerArray.sort((a, b) => b.score - a.score); 
+            countElement.textContent = `${playerArray.length} Jogadores`;
+
+            if (playerArray.length === 0) {
+                listElement.innerHTML = '<li style="text-align:center; color:#888; width:100%">Aguardando jogadores...</li>';
+                return;
+            }
+
+            // Mostra top 15 durante o jogo
+            playerArray.slice(0, 15).forEach((p, index) => {
+                const li = document.createElement('li');
+                li.className = 'player-item';
+                li.innerHTML = `
+                    <span>#${index + 1} ${p.name}</span>
+                    <span class="player-score">${p.score}</span>
+                `;
+                if(index === 0) li.style.border = "2px solid gold";
+                listElement.appendChild(li);
+            });
+        });
+
+        // --- CONTROLES ---
+        startBtn.addEventListener('click', () => {
+            if(confirm("Iniciar o jogo?")) {
+                startBtn.classList.add('hide');       
+                controlsArea.classList.remove('hide'); 
+                runQuestionCycle();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            runQuestionCycle();
+        });
+
+        function runQuestionCycle() {
+            // VERIFICA FIM DE JOGO
+            if (currentQuestion >= questions.length) {
+                finishGame(); // CHAMA A FUNÇÃO DE PÓDIO
+                return;
+            }
+
+            socket.emit('admin_next_question', currentQuestion);
+            renderAdminQuestion(currentQuestion);
+            currentQuestion++;
+            questionIndicator.innerText = `${currentQuestion} / ${questions.length}`;
+            startTimer();
+        }
+
+        // --- LÓGICA DO PÓDIO FINAL ---
+        function finishGame() {
+            socket.emit('admin_finish_game');
+            
+            // Esconde controles normais
+            mainGameArea.classList.add('hide');
+            
+            // Mostra área do pódio
+            podiumSection.classList.remove('hide');
+
+            // Ordena jogadores
+            const finalRanking = Object.values(globalPlayersData).sort((a, b) => b.score - a.score);
+
+            // Preenche Pódio (Top 3)
+            if(finalRanking[0]) {
+                document.getElementById('name-1').innerText = finalRanking[0].name;
+                document.getElementById('score-1').innerText = finalRanking[0].score + " pts";
+            }
+            if(finalRanking[1]) {
+                document.getElementById('name-2').innerText = finalRanking[1].name;
+                document.getElementById('score-2').innerText = finalRanking[1].score + " pts";
+            } else {
+                document.querySelector('.place-2').style.opacity = '0';
+            }
+            if(finalRanking[2]) {
+                document.getElementById('name-3').innerText = finalRanking[2].name;
+                document.getElementById('score-3').innerText = finalRanking[2].score + " pts";
+            } else {
+                document.querySelector('.place-3').style.opacity = '0';
+            }
+
+            // Preenche lista restante
+            const rankingList = document.getElementById('final-ranking-list');
+            finalRanking.slice(3, 10).forEach((p, index) => {
+                const li = document.createElement('li');
+                li.className = 'player-item';
+                li.innerHTML = `<span>#${index + 4} ${p.name}</span> <span class="player-score">${p.score}</span>`;
+                rankingList.appendChild(li);
+            });
+
+            // DISPARA CONFETE! 🎉
+            fireConfetti();
+        }
+
+        function fireConfetti() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: 0.1, y: 0.6 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: 0.9, y: 0.6 } }));
+            }, 250);
+        }
+
+        function renderAdminQuestion(index) {
+            const q = questions[index];
+            adminQuestionText.textContent = q.question;
+            adminExplanation.classList.add('hide');
+            adminExplanation.textContent = "";
+            adminOptionsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = 'admin-option';
+                div.id = `admin-opt-${i}`;
+                div.textContent = `${String.fromCharCode(65 + i)}) ${opt}`;
+                adminOptionsContainer.appendChild(div);
+            });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 30;
+            timerDisplay.innerText = timeLeft;
+            timerDisplay.style.color = "#f40009";
+            
+            nextBtn.disabled = true;
+            nextBtn.style.background = "#ccc";
+            nextBtn.innerText = "Aguarde o tempo...";
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.innerText = "TEMPO ESGOTADO!";
+                    timerDisplay.style.color = "#333";
+                    
+                    revealCorrectAnswer(currentQuestion - 1); 
+
+                    nextBtn.disabled = false;
+                    nextBtn.style.background = "#0066cc";
+                    nextBtn.innerText = "PRÓXIMA PERGUNTA ➜";
+                    
+                    if (currentQuestion === questions.length) {
+                         nextBtn.innerText = "VER PÓDIO FINAL 🏆";
+                         nextBtn.style.background = "#f40009";
+                    }
+                }
+            }, 1000);
+        }
+
+        function revealCorrectAnswer(index) {
+            const correctIndex = questions[index].answer;
+            const explanation = questions[index].funFact;
+
+            const options = document.querySelectorAll('.admin-option');
+            options.forEach((opt, i) => {
+                if (i === correctIndex) {
+                    opt.classList.add('reveal-correct');
+                } else {
+                    opt.classList.add('dimmed');
+                }
+            });
+
+            adminExplanation.textContent = `💡 ${explanation}`;
+            adminExplanation.classList.remove('hide');
+        }
+    </script>
+</body>
+</html>

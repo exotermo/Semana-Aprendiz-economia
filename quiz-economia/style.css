@@ -1,0 +1,827 @@
+/* Estilos Gerais */
+:root {
+    --coca-red: #f40009;
+    --jasmine-green: #3a9d23;
+    --gerar-blue: #0066cc;
+    --light-gray: #f5f5f5;
+    --dark-gray: #333;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-gray);
+    color: var(--dark-gray);
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--coca-red), var(--jasmine-green));
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: 0 8px 16px var(--shadow-light);
+}
+
+header h1 {
+    margin: 1rem 0;
+    font-size: 2.5rem;
+    text-shadow: 1px 1px 2px var(--shadow-medium);
+}
+
+.logo-container {
+    margin-bottom: 1rem;
+}
+
+.logo {
+    height: 80px;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 5px;
+    box-shadow: 0 4px 8px var(--shadow-light);
+}
+
+.partners {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* REMOVER OU COMENTAR ESTAS SEÇÕES SE ELAS ESTIVEREM NO SEU CSS: */
+
+/* .partner-logo {
+    height: 90px;
+    background-color: #fff;
+    padding: 1px;
+    border-radius: 8px;
+} */
+/* ESTE ACIMA É PARA OS LOGOS DE PARCEIROS NO HEADER, PODE MANTER O DO HEADER SE PRECISAR. */
+
+/* Main Content */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+}
+
+.welcome,
+.partners-section,
+.quiz-section {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 20px var(--shadow-light);
+}
+
+.welcome h2,
+.partners-section h2,
+.quiz-section h2 {
+    color: var(--gerar-blue);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* Partners Section */
+.partners-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 2rem;
+}
+
+.partner-card {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px var(--shadow-light);
+}
+
+.partner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px var(--shadow-medium);
+}
+
+.partner-card:first-child {
+    border-top: 3px solid var(--coca-red);
+}
+
+.partner-card:last-child {
+    border-top: 3px solid var(--jasmine-green);
+}
+
+/* Ajustar ou remover esta seção abaixo que está na seção "Partners Section" */
+/* .partner-img {
+    width: 100%;
+    max-width: 200px;
+    height: auto; 
+    border-radius: 8px;
+    margin-bottom: 1rem;
+} */
+
+/* Correção para garantir que as imagens dentro dos partner-cards tenham a mesma dimensão */
+.partner-card-img {
+    width: 100%;       
+    max-width: 250px;  /* Limita a largura máxima da imagem */
+    height: 150px;     /* <--- CHAVE: FORÇA UMA ALTURA FIXA (Ajuste se 150px for pequeno/grande demais) */
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer (cortando as bordas se necessário) */
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: block;    /* Ajuda a centralizar */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.partner-card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.partner-card:first-child h3 {
+    color: var(--coca-red);
+}
+
+.partner-card:last-child h3 {
+    color: var(--jasmine-green);
+}
+
+/* Quiz Section */
+.quiz-section {
+    text-align: center;
+}
+
+#quiz-container {
+    background-color: var(--light-gray);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem auto;
+    max-width: 600px;
+    box-shadow: 0 4px 8px var(--shadow-light);
+}
+
+#question-container {
+    margin-bottom: 1.5rem;
+}
+
+#question-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+#options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.option-btn {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.option-btn:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.02);
+}
+
+.option-btn.correct {
+    background-color: rgba(58, 157, 35, 0.2);
+    border-color: var(--jasmine-green);
+}
+
+.option-btn.wrong {
+    background-color: rgba(244, 0, 9, 0.2);
+    border-color: var(--coca-red);
+}
+
+.btn {
+    background-color: var(--gerar-blue);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#result-container {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2.5rem 1.5rem;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-top: 6px solid var(--gerar-blue);
+}
+
+.score-circle {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 30% 30%, var(--gerar-blue), #004c99);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    box-shadow: 0 10px 20px rgba(0, 102, 204, 0.3);
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.score-number { font-size: 2.5rem; font-weight: bold; line-height: 1; }
+.score-total { font-size: 0.9rem; opacity: 0.8; }
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Mensagem de Feedback */
+#prize-text {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+}
+
+/* --- ESTILIZAÇÃO DO RANKING (LISTA) --- */
+#ranking-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.ranking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    transition: transform 0.2s;
+    animation: slideInLeft 0.5s ease forwards;
+    opacity: 0; /* Começa invisível para animar */
+}
+
+@keyframes slideInLeft {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.rank-pos {
+    font-weight: bold;
+    font-size: 1.1rem;
+    width: 30px;
+}
+
+.rank-name {
+    flex-grow: 1;
+    font-weight: 600;
+    color: #333;
+    padding-left: 10px;
+}
+
+.rank-score {
+    background: #eef2f7;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--gerar-blue);
+}
+
+/* --- DESTAQUES TOP 3 --- */
+
+/* 1º Lugar - Ouro */
+.ranking-item.rank-1 {
+    background: linear-gradient(to right, #fff9db, #fff);
+    border-left: 5px solid #FFD700;
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+}
+.rank-1 .rank-pos { color: #d4af37; font-size: 1.5rem; }
+
+/* 2º Lugar - Prata */
+.ranking-item.rank-2 {
+    background: linear-gradient(to right, #f8f9fa, #fff);
+    border-left: 5px solid #C0C0C0;
+}
+.rank-2 .rank-pos { color: #a9a9a9; font-size: 1.3rem; }
+
+/* 3º Lugar - Bronze */
+.ranking-item.rank-3 {
+    background: linear-gradient(to right, #fff5f0, #fff);
+    border-left: 5px solid #CD7F32;
+}
+.rank-3 .rank-pos { color: #cd7f32; font-size: 1.3rem; }
+
+.hide {
+    display: none;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-gray);
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+/* Thank You Section - Versão Corrigida */
+.thank-you-section {
+    background: linear-gradient(135deg, #0066cc, #3a9d23);
+    color: white;
+    padding: 3rem 2rem;
+    margin: 2rem auto;
+    border-radius: 10px;
+    max-width: 1200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.thank-you-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.thank-you-content {
+    flex: 1;
+    min-width: 100px;
+}
+
+.thank-you-image {
+    flex: 0 1 40%; /* Alterado para ocupar no máximo 40% da largura */
+    max-width: 400px; /* Largura máxima definida */
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 0 auto; /* Centraliza a imagem */
+}
+
+.thank-you-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.thank-you-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Garante que a imagem não ultrapasse o container */
+/* Aumenta a largura da imagem */
+.thank-you-image img {
+    max-width: 300%;
+    max-height: 200%; /* Mantém a altura limitada */
+}
+
+
+/* Estilo para os textos de resultado */
+#result-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.thank-you-message p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Efeito de carregamento */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.thank-you-image img {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.signature {
+    font-style: italic;
+    text-align: right;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+}
+
+/* Adicione estas regras ao seu CSS existente */
+
+/* Efeitos flutuantes */
+#quiz-container.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.option-btn.float {
+    animation: floatOption 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes floatOption {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilo das perguntas */
+.question-mark {
+    color: var(--coca-red);
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+.option-number {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    background-color: var(--gerar-blue);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 25px;
+    margin-right: 10px;
+}
+
+/* Efeitos de confete */
+.confetti {
+    position: absolute;
+    right: 10px;
+    animation: confettiFall 1s ease-out forwards;
+    font-size: 1.5em;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(-30px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Curiosidades */
+.fun-fact {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: rgba(0, 102, 204, 0.1);
+    border-left: 4px solid var(--gerar-blue);
+    font-style: italic;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botões com efeito */
+.btn {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* Efeito de onda ao clicar */
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.btn:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+/* Garante que as imagens de resultado se ajustem corretamente */
+.thank-you-image img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Efeito de transição suave para troca de imagens */
+.thank-you-image img {
+    transition: opacity 0.5s ease;
+}
+
+/* Estilo para os textos de resultado */
+#result-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.thank-you-message p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Container Principal do Card */
+#quiz-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden; /* Importante para animações */
+  transition: all 0.3s ease;
+}
+
+/* Steps (Etapas) */
+.step-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.icon-header {
+  font-size: 3rem;
+  margin-bottom: -10px;
+}
+
+/* Input Group Moderno */
+.input-group {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+#playerName {
+  width: 100%;
+  padding: 15px 50px 15px 20px; /* Espaço para o botão */
+  font-size: 1.1rem;
+  border: 2px solid #eee;
+  border-radius: 50px;
+  outline: none;
+  transition: border-color 0.3s;
+  background: #f9f9f9;
+}
+
+#playerName:focus {
+  border-color: #007bff; /* Cor principal da sua marca */
+  background: #fff;
+}
+
+/* Botão de seta dentro do input */
+.btn-icon {
+  position: absolute;
+  right: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #007bff;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  transform: scale(1.1);
+  background: #0056b3;
+}
+
+.input-hint {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: -10px;
+}
+
+/* Estilo do Nome Confirmado */
+.highlight-name {
+  color: #007bff;
+  font-weight: 800;
+}
+
+/* Botão Iniciar Pulsante */
+.pulse-btn {
+  background: linear-gradient(45deg, #28a745, #218838);
+  width: 100%;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+  70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #888;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* Utilitários */
+.hide {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+  #quiz-card {
+    padding: 1.5rem;
+    width: 95%;
+  }
+  
+  h2 { font-size: 1.5rem; }
+}
+
+
+/* Adicione ao final do style.css */
+.timer-badge {
+    background-color: #f40009; /* Vermelho Coca-Cola */
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    margin-left: 15px;
+    vertical-align: middle;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: inline-block;
+    animation: pulseTimer 1s infinite;
+}
+
+@keyframes pulseTimer {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Quando o botão estiver desativado via JS */
+.option-btn[style*="pointer-events: none"] {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Garante que a resposta correta (revelada) fique bem visível */
+.option-btn.correct {
+    opacity: 1 !important; 
+    border: 2px solid var(--jasmine-green);
+    background-color: rgba(58, 157, 35, 0.2);
+    font-weight: bold;
+}
+
+
+
+/* --- Estilos do Projetor (Admin) --- */
+.admin-question-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.admin-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas */
+    gap: 15px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.admin-option {
+    padding: 15px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    color: #555;
+    transition: all 0.3s;
+}
+
+/* Quando revelar a resposta certa no Admin */
+.admin-option.reveal-correct {
+    background-color: var(--jasmine-green);
+    color: white;
+    font-weight: bold;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-color: var(--jasmine-green);
+}
+
+/* Opções erradas ficam apagadas */
+.admin-option.dimmed {
+    opacity: 0.4;
+}
+
+.admin-fun-fact {
+    background-color: #e8f4fd;
+    color: #0066cc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-style: italic;
+    border-left: 5px solid #0066cc;
+    animation: fadeIn 1s ease;
+}
